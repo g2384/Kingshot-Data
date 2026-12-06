@@ -176,7 +176,7 @@
         .daily-table td {
             text-align: left;
             white-space: normal;
-            vertical-align: top;
+            vertical-align: middle;
         }
 
         .daily-table td:nth-child(1),
@@ -190,6 +190,7 @@
         }
 
         .daily-table .alliance-cell {
+            position: relative;
             text-align: center;
         }
 
@@ -200,6 +201,16 @@
 
         .daily-table tbody tr {
             background: var(--cream);
+        }
+
+        .daily-table tbody tr.day-start > th,
+        .daily-table tbody tr.day-start > td {
+            border-top: 2px solid var(--brown);
+        }
+
+        .daily-table tbody tr:last-child > th,
+        .daily-table tbody tr:last-child > td {
+            border-bottom: 1px solid rgba(185, 162, 131, 0.45);
         }
 
         .daily-table tbody tr:nth-child(even) {
@@ -219,8 +230,36 @@
         }
 
         .alliance-status.stay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            display: grid;
+            width: 1.5rem;
+            height: 1.5rem;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+            place-items: center;
             background: #dcefe7;
+            border-radius: 50%;
             color: #1f6658;
+            font-size: 0;
+        }
+
+        .alliance-status.stay::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0.9rem;
+            height: 0.9rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l6 6L20 6' fill='none' stroke='%231f6658' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            transform: translate(-50%, -50%);
         }
 
         .alliance-status.not-stay {
@@ -354,7 +393,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr class="day-start">
                             <th scope="row" rowspan="2">Day 0</th>
                             <td>18:00</td>
                             <td>Send troops to gather.</td>
@@ -369,61 +408,107 @@
                             <td class="alliance-cell"></td>
                             <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
                         </tr>
-                        <tr>
-                            <th scope="row">Day 1</th>
-                            <td>24:00</td>
-                            <td>Day 1: Gather + save Intel — send troops to gather in the original alliance; recall them
-                                in the small alliance later. Save 16UTC Intel Missions.</td>
-                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
-                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Day 2</th>
-                            <td>24:00</td>
-                            <td>Day 2: Alliance Championship — stay in the main alliance. Finish Intel Missions.</td>
+                        <tr class="day-start">
+                            <th scope="row" rowspan="3">Day 1</th>
+                            <td>All day</td>
+                            <td>Send troops to gather in the original alliance; recall them in the small alliance later.</td>
                             <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
                             <td class="alliance-cell"></td>
                         </tr>
                         <tr>
-                            <th scope="row">Day 3</th>
-                            <td>24:00</td>
-                            <td>Day 3: Gather + save Intel — send troops to gather in the original alliance; recall them
-                                in the small alliance later. Save 16UTC Intel Missions.</td>
-                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
-                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Day 4</th>
-                            <td>24:00</td>
-                            <td>Day 4: Sanctuary Battle — stay in the main alliance. Train troops and finish Intel Missions.</td>
+                            <td>16:00</td>
+                            <td>Save 16UTC Intel Missions.</td>
                             <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
                             <td class="alliance-cell"></td>
                         </tr>
                         <tr>
-                            <th scope="row">Day 5</th>
                             <td>24:00</td>
-                            <td>Day 5: Beasts — defeat beasts and hunt Terrors.</td>
+                            <td>Stay in the brawl alliance to get Alliance Contribution Rewards.</td>
+                            <td class="alliance-cell"></td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                        </tr>
+                        <tr class="day-start">
+                            <th scope="row" rowspan="3">Day 2</th>
+                            <td>All day</td>
+                            <td>Finish Intel Missions.</td>
                             <td class="alliance-cell"></td>
                             <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
                         </tr>
                         <tr>
-                            <th scope="row">Day 6</th>
+                            <td>18:00</td>
+                            <td>Send troops to gather.</td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                            <td class="alliance-cell"></td>
+                        </tr>
+                        <tr>
                             <td>24:00</td>
-                            <td>Day 6: Beasts — defeat beasts and hunt Terrors.</td>
+                            <td>Alliance Championship — stay in the main alliance.</td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                            <td class="alliance-cell"></td>
+                        </tr>
+                        <tr class="day-start">
+                            <th scope="row" rowspan="3">Day 3</th>
+                            <td>All day</td>
+                            <td>Send troops to gather in the original alliance; recall them in the small alliance later.</td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                            <td class="alliance-cell"></td>
+                        </tr>
+                        <tr>
+                            <td>16:00</td>
+                            <td>Save 16UTC Intel Missions.</td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                            <td class="alliance-cell"></td>
+                        </tr>
+                        <tr>
+                            <td>24:00</td>
+                            <td>Stay in the brawl alliance to get Alliance Contribution Rewards.</td>
+                            <td class="alliance-cell"></td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                        </tr>
+                        <tr class="day-start">
+                            <th scope="row" rowspan="2">Day 4</th>
+                            <td>All day</td>
+                            <td>Train troops and finish Intel Missions.</td>
                             <td class="alliance-cell"></td>
                             <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
                         </tr>
                         <tr>
-                            <th scope="row" rowspan="2">Day 7</th>
+                            <td>24:00</td>
+                            <td>Sanctuary Battle — stay in the main alliance.</td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                            <td class="alliance-cell"></td>
+                        </tr>
+                        <tr class="day-start">
+                            <th scope="row" rowspan="2">Day 5</th>
+                            <td>All day</td>
+                            <td>Defeat beasts and hunt terrors.</td>
+                            <td class="alliance-cell"></td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                        </tr>
+                        <tr>
+                            <td>24:00</td>
+                            <td>Stay in the brawl alliance.</td>
+                            <td class="alliance-cell"></td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                        </tr>
+                        <tr class="day-start">
+                            <th scope="row" rowspan="2">Day 6</th>
+                            <td>All day</td>
+                            <td>Defeat beasts and hunt terrors.</td>
+                            <td class="alliance-cell"></td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                        </tr>
+                        <tr>
+                            <td>24:00</td>
+                            <td>Stay in the brawl alliance.</td>
+                            <td class="alliance-cell"></td>
+                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
+                        </tr>
+                        <tr class="day-start">
+                            <th scope="row">Day 7</th>
                             <td>12:00</td>
-                            <td>Join the small alliance before 12:00 UTC and confirm alliance points exceed 20M and
+                            <td>Join the brawl alliance before 12:00 UTC and confirm alliance points exceed 20M and
                                 personal points exceed 300K.</td>
-                            <td class="alliance-cell"></td>
-                            <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
-                        </tr>
-                        <tr>
-                            <td>24:00</td>
-                            <td>Final rewards: claim rewards after confirming the point thresholds.</td>
                             <td class="alliance-cell"></td>
                             <td class="alliance-cell"><span class="alliance-status stay">Stay</span></td>
                         </tr>
